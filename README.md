@@ -1,6 +1,7 @@
 # Capped Matching Probabilities and Multiple Equilibria in the Search and Matching Model
 
 Tohid Atashbar. Version 1.0, 16 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25306559 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25306560
 
 ## What this is
 
