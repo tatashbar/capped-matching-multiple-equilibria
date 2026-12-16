@@ -1,0 +1,12 @@
+Example: L = 0.373248  b = 0.72  contact k0 = 1 - L = 0.626752
+delta = k0 - (1 - L) | kernel state 0 | kernel state 1 | max width
+   -0.05 | [0.373248, 0.72] | [0.373248, 0.72] | 0.347
+   -0.01 | [0.373248, 0.72] | [0.373248, 0.72] | 0.347
+  -0.001 | [0.373248, 0.72] | [0.373248, 0.72] | 0.347
+       0 | [0.373248, 0.72] | [0.373248, 0.72] | 0.347
+  0.0001 | [0.38735566, 0.38735566] | [0.3872725, 0.3872725] | 0.0
+   0.001 | [0.38739595, 0.38739595] | [0.38727324, 0.38727324] | 0.0
+    0.01 | [0.38776673, 0.38776673] | [0.38728011, 0.38728011] | 0.0
+    0.05 | [0.38872405, 0.38872405] | [0.38729778, 0.38729778] | 0.0
+Theorem 1: 60 random economies (1 to 3 states) meeting its conditions; in every one the computed kernel contains [ell, b] in every state, ell = min(g(1+), L)
+Theorem 2: 60 random economies (1 to 3 states) meeting its conditions; largest computed kernel width 9.18e-41

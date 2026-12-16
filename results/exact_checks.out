@@ -1,0 +1,116 @@
+== Example economy ==
+b = 18/25  tau = 54/125  m = b - tau = 36/125  V = 162/125  L = mV = 5832/15625
+M = V^(-1/2) = 5*sqrt(10)/18 = 0.878410461158
+g(1+) = 29/75 = 0.38666666666666666 ; p(1+) = 125/162
+  ok: contact value 1 - L = 9793/15625
+smooth arm maximum at v = 27/25 value 243/625 = 0.3888
+  ok: m > 0 and g(1+) > L > 0, so ell = min(g(1+), L) = L
+  ok: slope of the smooth arm b - 2 tau v/V lies in [-18/125, 4/75] on [1, V]
+  ok: tau < alpha (1 + b): Theorem 2 slope condition holds in the example
+
+== Theorem 1 at k = (9793/15625, 5/8) ==
+D = P^{-1} k = [Fraction(39391, 62500), Fraction(77687, 125000)] [0.630256, 0.621496]
+  ok: k_0 + L <= 1  (1)
+  ok: k_0 + b >= V  (21043/15625 >= 162/125)
+  ok: D_0 + L > 0
+  ok: row 0: P D = k
+  ok: k_1 + L <= 1  (124781/125000)
+  ok: k_1 + b >= V  (269/200 >= 162/125)
+  ok: D_1 + L > 0
+  ok: row 1: P D = k
+smooth-arm roots of g(v) = 387/1000: [27/25 - 3*sqrt(6)/100, 3*sqrt(6)/100 + 27/25]
+  ok: smooth roots are 27/25 -/+ 3 sqrt(6)/100
+  ok: worker-cap root v = 43/32 >= V
+  ok: kink plan: v = 1, q = 1, p = 37/48 <= p(1+)
+  ok: kink: same y = 387/1000
+  ok: kink: v in k_0 + [L, b]
+  ok: kink: v in k_1 + [L, b]
+  kink: v = 1 (1.000000), p = 37/48 (0.770833), q = 1 (1.000000), theta = 0.770833, e1 = 0.782500
+  ok: smooth low: same y = 387/1000
+  ok: smooth low: v in k_0 + [L, b]
+  ok: smooth low: v in k_1 + [L, b]
+  smooth low: v = 27/25 - 3*sqrt(6)/100 (1.006515), p = 5/6 - 5*sqrt(6)/216 (0.776632), q = 1/(27/25 - 3*sqrt(6)/100) (0.993527), theta = 0.781692, e1 = 0.785979
+  ok: smooth high: same y = 387/1000
+  ok: smooth high: v in k_0 + [L, b]
+  ok: smooth high: v in k_1 + [L, b]
+  smooth high: v = 3*sqrt(6)/100 + 27/25 (1.153485), p = 5*sqrt(6)/216 + 5/6 (0.890034), q = 1/(3*sqrt(6)/100 + 27/25) (0.866938), theta = 1.026641, e1 = 0.854021
+  ok: worker cap: same y = 387/1000
+  ok: worker cap: v in k_0 + [L, b]
+  ok: worker cap: v in k_1 + [L, b]
+  worker cap: v = 43/32 (1.343750), p = 1 (1.000000), q = 32/43 (0.744186), theta = 1.343750, e1 = 0.920000
+  ok: next employment 313/400 ... 23/25
+  ok: width 11/80
+  ok: four distinct next employment levels
+  ok: filled job value positive in state 0 at y = 387/1000
+  ok: filled job value positive in state 1 at y = 387/1000
+  ok: state 0: every p in [0,1] is available at date 0
+  ok: state 1: every p in [0,1] is available at date 0
+
+== Proposition 3 (bound on the spread) ==
+bound(s) = -(91*s - 11)/80
+  ok: bound = (11 - 91 s)/80 at the example
+  ok: bound at s = 0 equals the four-plan width (attained)
+  ok: bound at s = 1/10 is 19/800
+
+== Proposition 1(2) (uniqueness above the contact) ==
+  ok: T = 5/4 < V, so [1, T] lies on the smooth arm
+  ok: max of the graph on (1, V] is below G = 39/100
+S = min(g(1+), g(T)) = 91/240 0.37916666666666665
+  ok: k0=0.626752: b k_-/(1-b) > L
+  ok: k0=0.626752: m k_+/(1-b) < b, so y <= b
+  ok: k0=0.626752: k0 + L >= 1
+  ok: k0=0.626752: m(k0 + w0 G + (1-w0) b) < G
+  ok: k0=0.626752: k_0 + w_0 G + (1-w_0) b < T
+  ok: k0=0.626752: k_1 + w_1 G + (1-w_1) b < T
+  ok: k0=0.626752: b(k_- + L) > S
+  ok: k0=0.626752: k1 + S > 1
+  ok: k0=0.626752: D_i + L > 0
+  ok: k0=0.626752: |g'| <= 17/150 < 1 on [1, T]
+  ok: k0=0.676752: b k_-/(1-b) > L
+  ok: k0=0.676752: m k_+/(1-b) < b, so y <= b
+  ok: k0=0.676752: k0 + L >= 1
+  ok: k0=0.676752: m(k0 + w0 G + (1-w0) b) < G
+  ok: k0=0.676752: k_0 + w_0 G + (1-w_0) b < T
+  ok: k0=0.676752: k_1 + w_1 G + (1-w_1) b < T
+  ok: k0=0.676752: b(k_- + L) > S
+  ok: k0=0.676752: k1 + S > 1
+  ok: k0=0.676752: D_i + L > 0
+  ok: k0=0.676752: |g'| <= 17/150 < 1 on [1, T]
+  ok: multiplicity side nonempty: V - b < 1 - L
+  ok: k0=0.576000: Theorem 1 conditions hold
+  ok: k0=0.626752: Theorem 1 conditions hold
+uncapped: B = 2.4169714285714288  g(B) = -0.2070308669387755  v_lo = 0.3689691330612245
+  ok: uncapped: every bounded solution has v in [v_lo, B] with v_lo > 0
+  ok: uncapped: |g'| <= 0.8913 < 1 on [v_lo, B]: at most one bounded solution
+uncapped: slope b - 2 tau v/V ranges over [ -0.8913142857142857 , 0.4740205779591837 ]
+  uncapped stationary at k0 = V - b = 0.576: v = (0.961349, 1.010970), formal q = 1/v = (1.0402, 0.9891) (computed; above one in state 0)
+  uncapped stationary at k0 = 1 - L: v = (1.014072, 1.012304), q = 1/v = (0.9861, 0.9878) (computed)
+  delta=0.001: stationary v = (1.015098866, 1.012322326), p = (0.783255, 0.781113)
+  ok: delta=0.001: stationary hiring values in (1, T)
+  delta=0.01: stationary v = (1.024324084, 1.012474761), p = (0.790374, 0.781231)
+  ok: delta=0.01: stationary hiring values in (1, T)
+  delta=0.05: stationary v = (1.064905543, 1.012868288), p = (0.821686, 0.781534)
+  ok: delta=0.05: stationary hiring values in (1, T)
+
+== Section 6: CES calculus (Propositions 5 and 6) ==
+  ok: theta h''/h' = -(1 - eps)(1 + rho)
+  ok: h' = eps / p (eps = elasticity of matches w.r.t. searchers)
+  ok: Cobb-Douglas: h' = alpha / p
+  ok: DRW: h' = p^(iota - 1)
+  ok: DRW: theta h''/h' = (iota - 1)/(1 + theta^iota), convex for iota > 1
+  ok: dy/dv = b - tau / h'(theta)
+  ok: grid root count for 400 random CES technologies and levels: max 2 <= 2
+
+== Remark 1: harmonic example ==
+  ok: lambda = b - tau/c1 = -1, d = tau c0/c1 = 43/25
+  ok: v- + v+ = k + d = 62/25: both alternations solve v_t = k + y_{t+1}
+  ok: v = 49/40: p = 0.7313, q = 0.8163 inside (0.18, 0.82)
+  ok: v = 49/40: job value D + y > 0
+  ok: v = 251/200: p = 0.8090, q = 0.7968 inside (0.18, 0.82)
+  ok: v = 251/200: job value D + y > 0
+  ok: v = 31/25: p = 0.7706, q = 0.8065 inside (0.18, 0.82)
+  ok: v = 31/25: job value D + y > 0
+  ok: c1 equals tau/(1+b): the boundary case of Proposition 6(1)
+
+== Theorem 1: random constructed histories at the example ==
+  ok: 200 random histories of length 40: every node has a preimage in k_i + [L, b]; number of preimages seen: {1: 6044, 2: 1954, 3: 1, 4: 1}

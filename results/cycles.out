@@ -1,0 +1,20 @@
+one state, k = D = 31/50 ; b = 18/25 tau = 54/125 V = 162/125 L = 5832/15625 g(1+) = 29/75
+  ok: Theorem 1 conditions: k + L <= 1, k + b >= V, D + L > 0
+  ok: one stationary solution on (1, V)
+stationary: v* = -21/50 + sqrt(5091)/50 = 1.0070249  p* = 0.777025  q* = 0.993024
+  ok: no stationary equilibrium at the kink (1 - k outside [g(1+), b])
+  ok: stationary point: slope of g has absolute value below one
+  ok: cycle A: cap date v = (1-k)/(b-tau) = 95/72 >= V
+  ok: cycle A: kink date y = 1259/1800 in [g(1+), b]
+  ok: cycle A: kink date p = 185/3888 = 0.047582 in (0, M^2)
+  ok: cycle A: filled jobs have positive value
+  ok: cycle A: v_t = k + y_{t+1} at both dates
+  ok: cycle B: one root of g(v) = 1 - k in (1, V)
+  ok: cycle B: kink date y = 0.62248077 in [g(1+), b]
+  ok: cycle B: kink date p = 0.225739; interior date p = 0.958704, q = 0.804841
+  cycle B interior hiring value v = sqrt(66)/50 + 27/25 = 1.2424808
+
+Employment paths from e0 = 2/5 (Figure 2):
+  stationary: (0,0.4000) (1,0.7862) (2,0.7951) (3,0.7953) (4,0.7953) (5,0.7953) (6,0.7953) (7,0.7953) (8,0.7953) (9,0.7953) (10,0.7953) (11,0.7953) (12,0.7953)
+  cycle A (cap date first): (0,0.4000) (1,0.9200) (2,0.7398) (3,0.8520) (4,0.6887) (5,0.8623) (6,0.6964) (7,0.8607) (8,0.6952) (9,0.8610) (10,0.6954) (11,0.8609) (12,0.6954)
+  cycle B (interior date first): (0,0.4000) (1,0.8952) (2,0.7398) (3,0.8413) (4,0.7089) (5,0.8462) (6,0.7117) (7,0.8458) (8,0.7114) (9,0.8458) (10,0.7114) (11,0.8458) (12,0.7114)

@@ -1,0 +1,830 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\vb}{\bar v}
+
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Capped matching probabilities and multiple equilibria in the search and matching model}}
+
+\title{Capped matching probabilities and multiple equilibria\\ in the search and matching model}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent In discrete-time search and matching models the Cobb--Douglas matching function is often truncated
+so that its job-filling and job-finding probabilities never exceed one. We show that the
+truncation changes the set of equilibria. When the vacancy-filling probability equals one, free entry holds
+for a whole interval of labor market tightness, so the job-creation condition no longer pins down hiring: one
+value of a filled job is consistent with several hiring flows. In a risk-neutral model with Nash bargaining
+and Markov surplus shocks, we give conditions under which every job-finding probability between zero
+and one is the first-period outcome of a bounded equilibrium, and conditions under which the equilibrium is
+unique. In an example the boundary between the two cases is sharp, and the
+untruncated system has at most one solution. Without shocks, the truncation can produce equilibrium cycles in unemployment. For any technology, we bound the spread of hiring at a given job value; the bound is attained when both
+probabilities equal one. With interior CES matching at most two hiring flows share a job value, outside a
+degenerate case, and a slope condition gives uniqueness in the interior; for Cobb--Douglas matching it holds
+under the Hosios condition.
+\end{abstract}
+
+\noindent\textbf{Keywords:} search and matching; matching function; free entry; multiple equilibria;
+indeterminacy; vacancy filling.
+
+\noindent\textbf{JEL codes:} E24, E32, J63, J64.
+
+\section{Introduction}\label{sec:intro}
+
+In the Diamond--Mortensen--Pissarides model the job-creation condition is the equation that determines hiring.
+Free entry equates the cost of a vacancy to the probability of filling it times the expected value of a new
+hire. Because the filling probability falls with labor market tightness, a given value of a new hire pins down
+one tightness and hence one job-finding probability. In discrete time this argument needs a matching function
+whose probabilities stay in $[0,1]$. The Cobb--Douglas function does not have this property, and the common
+remedy is to truncate it: the probability of filling a vacancy is $\min\{1,M\theta^{-\alpha}\}$, and the
+job-finding probability is capped at one in the same way. Another remedy is the function of
+den Haan, Ramey and Watson (2000), which keeps both probabilities below one and is used, for this reason, by Petrosky-Nadeau and Zhang (2017).
+
+This paper asks whether the truncation is innocent. It is not. When the vacancy-filling probability equals
+one, every tightness on an interval fills its vacancies with certainty, so free entry holds with equality on
+the whole interval when the value of a new hire equals the cost of a vacancy. The job-creation condition then
+has a vertical segment: one value of a new hire is consistent with every job-finding probability from zero up
+to the point where the cap stops binding. Through Nash bargaining the job-finding probability feeds back into
+the value of a filled job, and the forward-looking equation for that value inherits the vertical segment. The
+result is a set of equilibria that does not shrink to a point.
+
+We make this precise in a risk-neutral model with Nash bargaining, a constant survival rate of matches and a
+finite Markov chain for the flow surplus of a match. The model reduces to a scalar forward equation for the
+value of a filled job, $v_t=\E_t[D_{t+1}+y_{t+1}]$, where $y_t$ is a function of $v_t$ and of hiring, and
+employment follows afterwards. With capped Cobb--Douglas matching, $y$ is a correspondence of $v$
+(Lemma~\ref{lem:graph}, Figure~\ref{fig:graph}).
+
+Our results are as follows. Theorem~\ref{thm:multi} gives conditions, stated in the primitives, under which
+every value of $y$ in an interval is reached by a bounded equilibrium from every state, every job-finding
+probability in $[0,1]$ is the first-period outcome of some equilibrium, and in a range of job values four
+different hiring flows are consistent with one value of a filled job. All of these equilibria depend only on
+the history of fundamental shocks. Theorem~\ref{thm:unique} gives conditions under which there is exactly one
+bounded equilibrium; the key condition, $\beta\phi<\alpha(1+\beta a)$, holds whenever the worker's bargaining
+weight $\phi$ equals the matching elasticity $\alpha$, as in the efficiency condition of Hosios (1990). In a
+two-state example the switch between the two cases is sharp, and the same economy without the truncation has
+at most one equilibrium (Proposition~\ref{prop:example}). So the multiplicity comes from the cap. Without
+shocks, the equilibria include cycles of period two in which hiring alternates between the two caps, or
+between the vacancy-filling cap and the interior (Proposition~\ref{prop:cycles}); unemployment then
+fluctuates although nothing in the environment changes.
+
+Two further results concern what the multiplicity amounts to and what can tell the equilibria apart.
+Proposition~\ref{prop:bound} gives, for any matching technology, an upper bound on the difference in hiring
+between equilibria that agree on the value of a filled job. The bound depends only on the bargaining
+parameters, the job value and the distance $\sigma$ of the two probabilities from one; it is attained by the
+capped Cobb--Douglas example when $\sigma=0$ and falls linearly in $\sigma$. Proposition~\ref{prop:ident} states
+the converse: the value of a filled job together with the vacancy-filling probability determines hiring, for
+any technology.
+
+Section~\ref{sec:interior} turns to technologies whose probabilities stay inside $(0,1)$. For CES matching at
+most two hiring flows are consistent with one job value (Proposition~\ref{prop:ces}); the curvature that
+delivers this bound is that of the CES family rather than concavity, and the bound fails in the degenerate
+harmonic case. A slope
+condition on the inverse filling rate gives at most one equilibrium in the interior region, over all
+histories, and its failure at a
+stationary point gives a continuum of equilibria (Proposition~\ref{prop:interior}). This is a global form of
+the local condition in Krause and Lubik (2010). For the den Haan--Ramey--Watson function the slope condition fails only at
+very low job-finding probabilities, where that function approaches the cap.
+
+\paragraph{Related literature.}
+Multiple equilibria and endogenous cycles in search economies have several known sources: increasing returns
+in the matching or production technology (Diamond, 1982; Mortensen, 1999), demand or shopping externalities
+(Kaplan and Menzio, 2016; Sniekers, 2018), and coordinated randomization in agency problems (Golosov and Menzio, 2020). The source here is
+different: the matching function has constant returns, there is no externality beyond congestion, and the
+multiplicity comes from the cap on a probability. Krause and Lubik (2010) show that the standard model can be locally
+indeterminate or have no equilibrium, and Lazaryan and Lubik (2019) show that its job-creation map has periodic and chaotic
+orbits for plausible parameters; both restrict parameters so that the probabilities stay in $(0,1)$ near the
+paths they study, so the cap does not bind there. den Haan, Ramey and Watson (2000) introduced the matching function that keeps
+probabilities in $[0,1]$, and Petrosky-Nadeau and Zhang (2017) use it in their global solution of the model, which Petrosky-Nadeau, Zhang and Kuehn (2018)
+use to study disasters. We show what is at stake in this choice for the equilibrium set. The bargaining and
+timing follow the standard model as in Shimer (2005), and the Cobb--Douglas form is the one supported by the
+evidence surveyed in Petrongolo and Pissarides (2001).
+
+\section{Model}\label{sec:model}
+
+Time is discrete. There is a unit mass of risk-neutral workers who discount at $\beta\in(0,1)$, and a
+large number of risk-neutral firms. At the start of date $t$ a fraction $e_t$ of workers is employed and
+$1-e_t$ searches. A finite Markov chain $s_t\in\{1,\dots,n\}$ with transition matrix $P$ drives the flow output
+$x(s_t)$ of a match and the flow value $z(s_t)$ of unemployment.
+
+\paragraph{Matching.} Firms post $\nu_t\ge0$ vacancies at cost $\kappa>0$ each. Tightness is
+$\theta_t=\nu_t/(1-e_t)$, the probability that a vacancy is filled is $q(\theta_t)$ and the probability that a
+searcher finds a job is $p(\theta_t)=\theta_tq(\theta_t)$. A technology is any function $q$ with
+$\theta q(\theta)$ nondecreasing and $p,q\in[0,1]$, with $q(0)=1$. Our leading case is capped Cobb--Douglas
+matching,
+\begin{equation}\label{eq:capcd}
+ q(\theta)=\min\{1,\;M\theta^{-\alpha},\;1/\theta\},\qquad p(\theta)=\theta q(\theta),\qquad 0<\alpha<1,\ 0<M<1.
+\end{equation}
+The first term is the cap on the vacancy-filling probability and the last is the cap on the job-finding
+probability. We write
+\[
+ \vb=M^{-1/(1-\alpha)}>1,\qquad c=\frac{1-\alpha}{\alpha}.
+\]
+
+\paragraph{Timing and values.} A match survives to the next date with probability $a\in(0,1)$. A searcher who
+finds a job at $t$ is employed at $t+1$ (timing A), so $e_{t+1}=ae_t+p_t(1-e_t)$. The values of a filled job,
+of an employed worker and of an unemployed worker are
+\begin{align*}
+ J_t&=x_t-w_t+\beta a\,\E_tJ_{t+1},\\
+ W_t&=w_t+\beta\,\E_t[aW_{t+1}+(1-a)U_{t+1}],\\
+ U_t&=z_t+\beta\,\E_t[p_tW_{t+1}+(1-p_t)U_{t+1}],
+\end{align*}
+and the wage is set each date by Nash bargaining with worker weight $\phi\in(0,1)$, so that
+$(1-\phi)(W_t-U_t)=\phi J_t$. Appendix~\ref{app:bargain} shows that these conditions reduce to
+\begin{equation}\label{eq:J}
+ J_t=(1-\phi)(x_t-z_t)+\beta(a-\phi p_t)\,\E_tJ_{t+1},
+\end{equation}
+together with a formula for the wage, and that any bounded solution of \eqref{eq:J} with $J_t>0$ gives
+bounded values and wages that satisfy all three equations and the bargaining rule.
+
+\paragraph{Normalization.} Let
+\[
+ j_t=\frac{\beta J_t}{\kappa},\quad v_t=\E_tj_{t+1},\quad D(s)=\frac{\beta(1-\phi)(x(s)-z(s))}{\kappa},\quad
+ b=\beta a,\quad \tau=\beta\phi,\quad k_i=\sum_jP_{ij}D(j).
+\]
+Here $v_t$ is the expected discounted value of a new hire per unit of vacancy cost, $D$ is the normalized flow
+surplus and $k_i$ its conditional mean. Equation~\eqref{eq:J} becomes
+\begin{equation}\label{eq:reduced}
+ j_t=D(s_t)+y_t,\qquad y_t=(b-\tau p_t)\,v_t,\qquad v_t=\E_tj_{t+1}=k_{s_t}+\E_ty_{t+1}.
+\end{equation}
+Free entry requires $q_tv_t\le1$, with equality when $\nu_t>0$. Since $q(0)=1$, no posting is consistent only
+with $v_t\le1$.
+
+\begin{definition}
+Given $e_0\in(0,1)$ and $s_0$, an \emph{equilibrium} is a process $(\theta_t,v_t,y_t)$, each a function of the
+history $(s_0,\dots,s_t)$ and bounded over all histories, such that at every date $p_t=p(\theta_t)$ and
+\eqref{eq:reduced} holds, $q(\theta_t)v_t\le1$ with equality if $\theta_t>0$, and the filled job has positive
+value, $j_t>0$. Employment then follows $e_{t+1}=ae_t+p_t(1-e_t)$.
+\end{definition}
+
+Equilibria are allowed to depend on the whole history of shocks, as is standard when the equilibrium set is
+not a singleton; we do not use extraneous random variables. Because $D$ and the bargaining equation do not
+depend on employment, the equations for $(v,y)$ can be solved first and employment computed afterwards. This
+separation is what makes the analysis tractable. It holds for a constant survival rate and period-by-period
+Nash bargaining, and fails, for example, when separations or the surplus depend on employment.
+
+\section{The capped job-creation graph}\label{sec:graph}
+
+For a value $v$ of a new hire, let $\Gamma(v)$ be the set of values $y=(b-\tau p(\theta))v$ over all
+tightness levels $\theta$ that satisfy free entry at $v$. For an uncapped technology with strictly decreasing
+$q$, $\Gamma$ is a function. The caps change this.
+
+\begin{lemma}\label{lem:graph}
+For capped Cobb--Douglas matching \eqref{eq:capcd}:
+\begin{enumerate}
+\item If $v<1$, no vacancies are posted: $\theta=p=0$ and $\Gamma(v)=\{bv\}$.
+\item If $v=1$, free entry holds for every $\theta\in[0,M^{1/\alpha}]$; then $q=1$, $p=\theta$ and
+ $\Gamma(1)=[g(1+),\,b]$, with $g(1+)=b-\tau\vb^{-c}$ and $\vb^{-c}=M^{1/\alpha}$.
+\item If $1<v<\vb$, then $q=1/v$, $p=(v/\vb)^c$, and $\Gamma(v)=\{g(v)\}$ with
+ $g(v)=v\bigl(b-\tau(v/\vb)^c\bigr)$, a strictly concave function.
+\item If $v\ge\vb$, then $p=1$, $q=1/v$, $\theta=v$ and $\Gamma(v)=\{(b-\tau)v\}$.
+\end{enumerate}
+The graph of $\Gamma$ is closed and connected. On $[1,\infty)$ its smallest value is
+$\ell=\min\{g(1+),L\}$ when $b>\tau$, where $L=(b-\tau)\vb$ is its value at $v=\vb$.
+\end{lemma}
+
+\begin{proof}
+If $\theta>0$, free entry requires $q(\theta)=1/v$, so $v\ge1$. If $v<1$ the only possibility is $\theta=0$,
+which satisfies $q(0)v=v\le1$. At $v=1$, $q(\theta)=1$ exactly when $M\theta^{-\alpha}\ge1$ and $\theta\le1$,
+that is, $\theta\le M^{1/\alpha}$ (which is below one because $M<1$); for those $\theta$, $p=\theta$. At
+$v>1$, $q=1/v<1$. Either $M\theta^{-\alpha}\le1/\theta$, which means $\theta\le M^{-1/(1-\alpha)}=\vb$, and then
+$\theta=(Mv)^{1/\alpha}$ and $p=\theta/v=M^{1/\alpha}v^{c}=(v/\vb)^c$; this tightness is at most $\vb$ exactly
+when $v\le\vb$. Or $1/\theta<M\theta^{-\alpha}$, so $\theta>\vb$, $\theta=v$ and $p=1$. The two cases agree at
+$v=\vb$. Strict concavity of $g$ follows because $v^{1+c}$ is strictly convex. The graph is closed and
+connected because the three arms meet at $(1,b)$, $(1,g(1+))$ and $(\vb,L)$ and the vertical segment joins
+the first two. For $v\ge1$ the graph consists of the segment $[g(1+),b]$, the concave arm on $[1,\vb]$ whose
+minimum is at an end point, and the increasing arm $(b-\tau)v$ on $[\vb,\infty)$; so the smallest value is
+$\min\{g(1+),L\}$.
+\end{proof}
+
+The vertical segment at $v=1$ is the source of everything that follows. When a new hire is worth exactly the
+cost of a vacancy, firms are indifferent about posting, and as long as tightness is low enough that every
+vacancy is filled, any number of vacancies is consistent with free entry. The job-finding probability then
+ranges over $[0,M^{1/\alpha}]$, and through the bargaining term $-\tau pv$ so does the value $y$ that a filled
+job carries forward. Figure~\ref{fig:graph} shows $\Gamma$ for the example of Section~\ref{sec:example}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.48\textwidth,height=0.42\textwidth,xmin=0.9,xmax=1.42,ymin=0.3,ymax=0.76,
+  xlabel={$v$},ylabel={$y$},title={Capped graph $\Gamma$},
+  every axis plot/.append style={thick},tick label style={font=\scriptsize},label style={font=\small},
+  title style={font=\small}]
+ \addplot[domain=0.9:1,samples=2,black] {0.72*x};
+ \addplot[black] coordinates {(1,0.386667) (1,0.72)};
+ \addplot[domain=1:1.296,samples=60,black] {0.72*x-x*x/3};
+ \addplot[domain=1.296:1.42,samples=2,black] {0.288*x};
+ \addplot[dashed,gray] coordinates {(0.9,0.387) (1.42,0.387)};
+ \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(1,0.387) (1.006515,0.387) (1.153485,0.387) (1.34375,0.387)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.48\textwidth,height=0.42\textwidth,xmin=0.98,xmax=1.38,ymin=0.37,ymax=0.392,
+  xlabel={$v$},ylabel={$y$},title={Detail near $y=0.387$},
+  every axis plot/.append style={thick},tick label style={font=\scriptsize},label style={font=\small},
+  title style={font=\small},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3}]
+ \addplot[black] coordinates {(1,0.386667) (1,0.392)};
+ \addplot[domain=1:1.296,samples=80,black] {0.72*x-x*x/3};
+ \addplot[domain=1.296:1.38,samples=2,black] {0.288*x};
+ \addplot[dashed,gray] coordinates {(0.98,0.387) (1.38,0.387)};
+ \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(1,0.387) (1.006515,0.387) (1.153485,0.387) (1.34375,0.387)};
+\end{axis}
+\end{tikzpicture}
+\caption{The correspondence $\Gamma$ of Lemma~\ref{lem:graph} for the example of Section~\ref{sec:example}
+($b=0.72$, $\tau=0.432$, $\alpha=1/2$, $\vb=1.296$). From left to right: no posting ($y=bv$), the vertical
+segment at $v=1$, the arm on which both probabilities are below one, and the arm on which the job-finding
+probability is one. The dashed line $y=0.387$ meets the graph at four values of $v$ (dots), listed in
+Table~\ref{tab:plans}.}\label{fig:graph}
+\end{figure}
+
+\section{Equilibria with capped matching}\label{sec:equilibria}
+
+Equilibria are bounded solutions of $v_t=k_{s_t}+\E_ty_{t+1}$ with $y_t\in\Gamma(v_t)$ and $D(s_t)+y_t>0$.
+Read forward, the equation says that a choice of $v_t$ at date $t$ fixes the conditional mean of $y_{t+1}$,
+and the choice of $y_{t+1}$ among the points of the graph is free as long as it can be continued. The vertical
+segment makes many continuations possible.
+
+\begin{theorem}[Multiplicity]\label{thm:multi}
+Take capped Cobb--Douglas matching \eqref{eq:capcd}, let $\ell=\min\{g(1+),L\}$ and suppose that, for every
+state $i$,
+\begin{equation}\label{eq:multicond}
+ k_i+\ell\le1,\qquad k_i+b\ge\vb,\qquad D(i)+\ell>0 .
+\end{equation}
+Then for every initial state $s_0$ and inherited employment $e_0\in(0,1)$:
+\begin{enumerate}
+\item for every $y\in[\ell,b]$ there is an equilibrium with $y_0=y$; along it $y_t\in[\ell,b]$ and
+ $v_t\in[1,\vb]$ at every date;
+\item for every $p\in[0,1]$ there is an equilibrium with $p_0=p$, so $e_1$ can take every value in
+ $[ae_0,\,ae_0+1-e_0]$;
+\item if $b>\tau$ and $\max\{g(1+),L\}<y<\min\{\max_{[1,\vb]}g,\;(b-\tau)(k_{s_0}+b)\}$, there are four equilibria with
+ $y_0=y$, hence with the same value of a filled job $j_0$, whose date-0 job-finding probabilities are all
+ different: one with $q_0=1$, two with both probabilities strictly below one, and one with $p_0=1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix a state $i$. Because $k_i+\ell\le1$ and $k_i+b\ge\vb$, the interval $[k_i+\ell,k_i+b]$ of possible values
+of $v$ contains $[1,\vb]$. By Lemma~\ref{lem:graph} the part of the graph over $[1,\vb]$ is connected and
+contains the points $(1,b)$, $(1,g(1+))$ and $(\vb,L)$, so every $y\in[\ell,b]$ is in $\Gamma(v)$ for some
+$v\in[1,\vb]$. Given such a pair $(v,y)$ at a node in state $i$, set $y'=v-k_i$; then $y'\in[1-k_i,\vb-k_i]
+\subset[\ell,b]$. Prescribe the value $y'$ at every successor node, whatever the next state; then
+$k_i+\E_t y_{t+1}=v$, which is the equilibrium equation at the node. At each successor apply the same step.
+This defines, by induction on dates, a process with $v_t\in[1,\vb]$ and $y_t\in[\ell,b]$ for all $t$, a
+tightness at each node from Lemma~\ref{lem:graph}, and free entry at every node. It is bounded and
+$j_t=D(s_t)+y_t\ge D(s_t)+\ell>0$. This proves part 1.
+
+For part 2, a job-finding probability $p\in[0,M^{1/\alpha}]$ is obtained at $v=1$ with $\theta=p$; a
+probability $p\in(M^{1/\alpha},1)$ at the $v\in(1,\vb)$ with $(v/\vb)^c=p$; and $p=1$ at $v=\vb$. In each case
+$v\in[1,\vb]$, and $y_0\in\Gamma(v)$ is at least $\ell$ by Lemma~\ref{lem:graph}, so $j_0>0$. The
+continuation is constructed as in part 1. Employment at date 1 is $ae_0+p(1-e_0)$.
+
+For part 3, note first that $g\le b$ on $[1,\vb]$: conditions \eqref{eq:multicond} give
+$\vb-b\le1-\ell\le1-g(1+)$, that is, $\vb-1\le\tau M^{1/\alpha}$, and since $p\ge M^{1/\alpha}$ on the
+interior arm, $g(v)-b=b(v-1)-\tau vp\le\tau M^{1/\alpha}(b-v)<0$ there. Hence $y<b$, and the four values of
+$v$ are $v=1$ (possible because $g(1+)<y<b$), the two solutions of $g(v)=y$
+on $(1,\vb)$ (there are exactly two because $g$ is strictly concave on $[1,\vb]$ with end values $g(1+)$ and
+$L$ below $y$ and maximum above $y$), and $v=y/(b-\tau)$, which is at least $\vb$ because $y>L$ and at most
+$k_{s_0}+b$ by assumption. All four lie in $[k_{s_0}+\ell,k_{s_0}+b]$ (the first three in $[1,\vb]$), and each
+is continued as in part 1. Their job-finding probabilities are $(b-y)/\tau\le M^{1/\alpha}$, two distinct
+values in $(M^{1/\alpha},1)$, and $1$.
+\end{proof}
+
+Theorem~\ref{thm:multi} holds for any number of states, including the deterministic case $n=1$. The
+equilibria it constructs are functions of the history of shocks only. Many others exist; the construction
+uses the simplest continuation, which gives every successor the same value of $y$. The indeterminacy is not
+confined to the first date: because the continuation from every node is built in the same way, two equilibria
+can coincide up to any date and then differ, for instance by choosing different preimages of the same value
+of $y$ at that date. More generally, whenever an equilibrium has $v_0=1$, replacing $p_0$ by any other value
+in $[0,M^{1/\alpha}]$ that keeps $j_0>0$, and keeping the continuation, gives another equilibrium, because
+nothing before date $0$ depends on $y_0$. Conditions
+\eqref{eq:multicond} say that from every state the conditional mean of the next job value can bring the value
+of a new hire down to the kink at $v=1$ and up to the point where the job-finding probability is one. They
+require $\vb-b\le1-\ell$, a restriction that $M$ is not too small, and a flow surplus in a band. In the band
+the economy operates close to the region in which vacancies are filled with certainty.
+
+The next result gives conditions under which none of this happens. Let $k_-=\min_ik_i$.
+
+\begin{theorem}[Uniqueness]\label{thm:unique}
+Take capped Cobb--Douglas matching with $b>\tau$, and suppose that
+\begin{equation}\label{eq:uniqcond}
+ \tau<\alpha(1+b),\qquad k_-+\ell>1,\qquad \frac{b\,k_-}{1-b}\ge\ell,\qquad D(i)+\ell>0\ \text{for all }i.
+\end{equation}
+Then there is exactly one equilibrium. In it $v_t>1$ at every date, so vacancies are posted at every date and
+the vacancy-filling probability is below one, and $v_t$ depends only on the current state.
+\end{theorem}
+
+\begin{proof}
+\emph{Every equilibrium has $v_t\ge k_-+\ell$.} At a node with $v\ge1$, $y\ge\ell$ by
+Lemma~\ref{lem:graph}; at a node with $v<1$, $y=bv$. So $y\ge\min\{\ell,bv\}$ at every node. Let $t^*$ be the
+infimum of $v$ over all nodes, which is finite because the equilibrium is bounded. At every node
+$v=k_{s}+\E y'\ge k_-+\min\{\ell,bt^*\}$, hence $t^*\ge k_-+\min\{\ell,bt^*\}$. If $bt^*<\ell$, then
+$t^*\ge k_-+bt^*$, so $t^*\ge k_-/(1-b)$ and $bt^*\ge bk_-/(1-b)\ge\ell$, a contradiction. Hence $bt^*\ge\ell$,
+$y\ge\ell$ at every node and $t^*\ge k_-+\ell>1$.
+
+\emph{Contraction.} On $(1,\infty)$ the graph is a function $g$, extended by $g(1)=g(1+)$ to $[1,\infty)$. On
+$(1,\vb)$, $g'(v)=b-\tau(1+c)(v/\vb)^c=b-\tau p/\alpha$, which lies in $[b-\tau/\alpha,b]$; on $(\vb,\infty)$,
+$g'=b-\tau\in(0,b)$. Since $\tau<\alpha(1+b)$, $g$ is Lipschitz with constant
+$\lambda=\max\{b,\tau/\alpha-b\}<1$. If $v$ and $\tilde v$ are two equilibria, both stay in $(1,\infty)$, and at
+every node $|v_t-\tilde v_t|\le\E_t|g(v_{t+1})-g(\tilde v_{t+1})|\le\lambda\sup|v-\tilde v|$; taking the
+supremum over nodes gives $v=\tilde v$.
+
+\emph{Existence.} The map $\Phi(v)_i=k_i+\sum_jP_{ij}g(v_j)$ sends $[1,\infty)^n$ into $[k_-+\ell,\infty)^n$,
+which lies in $(1,\infty)^n$, and is a contraction with constant $\lambda$ in the maximum norm. Its fixed
+point $v^*$ defines an equilibrium with $v_t=v^*_{s_t}$ and $j_t\ge D(s_t)+\ell>0$.
+\end{proof}
+
+The slope condition $\tau<\alpha(1+b)$ reads $\beta\phi<\alpha(1+\beta a)$. It holds whenever the worker's
+bargaining weight does not exceed the matching elasticity with respect to searchers, $\phi\le\alpha$, and in
+particular under the Hosios condition $\phi=\alpha$. It ensures that the part of the graph on which hiring
+responds smoothly to $v$ never produces multiplicity; Section~\ref{sec:interior} shows what happens when it
+fails. Theorems~\ref{thm:multi} and~\ref{thm:unique} together say that whether the economy can reach the
+kink is what matters: under \eqref{eq:multicond}, every state can reach it and the equilibrium set is a
+continuum; under \eqref{eq:uniqcond}, no state can, and the equilibrium is unique. When some states can reach
+the kink and others cannot, neither theorem applies, and the answer depends on how the states are linked. The example below shows that the
+boundary can be sharp.
+
+\subsection{A two-state example}\label{sec:example}
+
+Let $\beta=9/10$, $a=4/5$, $\phi=12/25$ and $\alpha=1/2$, so that $b=18/25$ and $\tau=54/125$, and let
+$M=(125/162)^{1/2}\approx0.8784$, so that $\vb=162/125$. Then $g(v)=\tfrac{18}{25}v-\tfrac13v^2$ on
+$[1,\vb]$, $g(1+)=29/75\approx0.3867$, the maximum of $g$ is $243/625=0.3888$ at $v=27/25$, and
+$L=(b-\tau)\vb=5832/15625\approx0.3732$, so $\ell=L$. The slope condition holds: $\tau=0.432<\alpha(1+b)=0.86$,
+and on $[1,\vb]$ the slope of $g$ lies in $[-18/125,4/75]$. There are two states with
+$P=\bigl(\begin{smallmatrix}3/5&2/5\\2/5&3/5\end{smallmatrix}\bigr)$, and the flow surplus is chosen so that
+$k=(k_0,5/8)$, that is, $D=(3k_0-5/4,\;15/8-2k_0)$.
+
+\begin{proposition}\label{prop:example}
+In this economy:
+\begin{enumerate}
+\item If $\vb-b\le k_0\le1-L$ (that is, $0.576\le k_0\le0.626752$), the conditions of
+ Theorem~\ref{thm:multi} hold, and its conclusions apply. (The band of part 3 is non-empty in state $1$ for
+ all these $k_0$, and in state $0$ only when $k_0>g(1+)/(b-\tau)-b\approx0.6226$.)
+\item If $1-L<k_0\le1-L+1/20$, there is exactly one equilibrium. It is stationary, and in both states
+ $1<v<5/4$, so vacancies are posted and both probabilities are below one, although $k_1+L<1$.
+\item At $k_0=1-L=9793/15625$, in state $0$ with $y_0=387/1000$, the four equilibria of
+ Theorem~\ref{thm:multi}(3) are those of Table~\ref{tab:plans}. With $e_0=2/5$, employment at date 1 ranges
+ from $313/400$ to $23/25$, a spread of $11/80$.
+\item Without the caps, that is with the formulas $q=M\theta^{-\alpha}$ and $p=M\theta^{1-\alpha}$ used for all
+ $\theta>0$ even where they exceed one, the system \eqref{eq:reduced} with free entry has at most one bounded
+ solution, for every $k_0$ in $[\vb-b,\,1-L+1/20]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\caption{Four equilibria with the same value of a filled job (Proposition~\ref{prop:example}(3)): state $0$,
+$k=(9793/15625,5/8)$, $y_0=387/1000$, $e_0=2/5$. Exact values: $v_0=1$, $27/25\mp3\sqrt6/100$ and $43/32$;
+$p_0=37/48$ in the first row; $e_1=313/400$ in the first row and $23/25$ in the last. Values are per model
+period.}\label{tab:plans}
+\begin{tabular}{lccccc}
+\toprule
+Date-0 hiring & $v_0$ & $\theta_0$ & $p_0$ & $q_0$ & $e_1$\\
+\midrule
+Vacancy-filling cap binds & $1$ & $0.7708$ & $0.7708$ & $1$ & $0.7825$\\
+Interior, lower root & $1.0065$ & $0.7817$ & $0.7766$ & $0.9935$ & $0.7860$\\
+Interior, upper root & $1.1535$ & $1.0266$ & $0.8900$ & $0.8669$ & $0.8540$\\
+Job-finding cap binds & $1.3438$ & $1.3438$ & $1$ & $0.7442$ & $0.9200$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+(1) The conditions $k_i+L\le1$ and $k_i+b\ge\vb$ hold for $k_1=5/8$ and for every $k_0$ in the stated
+interval, and $D(i)+L>0$ at both end points of the interval, hence on all of it because $D$ is affine in
+$k_0$. These inequalities are checked in exact arithmetic by the program \texttt{exact\_checks.py}.
+
+(2) Put $G=39/100$, $\hat v=5/4$ and $S=\min\{g(1+),g(\hat v)\}=91/240$. The following inequalities are affine in $k_0$
+and hold, in exact arithmetic, at both ends of the interval $[1-L,1-L+1/20]$, hence on it:
+$bk_-/(1-b)>L$; $(b-\tau)k_+/(1-b)<b$; $(b-\tau)(k_0+\tfrac35G+\tfrac25b)<G$;
+$k_i+P_{i0}G+P_{i1}b<\hat v$ for $i=0,1$; $b(k_-+L)>S$; $k_1+S>1$; and $D(i)+L>0$. Also $\hat v<\vb$ and
+$\max_{[1,\vb]}g<G<b$.
+
+Take an equilibrium. The first step of the proof of Theorem~\ref{thm:unique} applies with $\ell=L$ and gives
+$y\ge L$ at every node; so $v\ge k_-+L>0$ everywhere, and in state $0$, $v\ge k_0+L>1$. Since $y\le bv$ for
+$v\ge0$ on every arm of the graph, the
+supremum of $v$ is at most $k_+/(1-b)$, and so $y\le\max\{b,(b-\tau)k_+/(1-b),\max g\}=b$ at every node. Let
+$H$ be the supremum of $y$ over nodes in state $0$. At such a node either $v\le\vb$ and $y<G$, or $v>\vb$ and
+$y=(b-\tau)v\le(b-\tau)(k_0+\tfrac35H+\tfrac25b)$. Hence $H\le\max\{G,(b-\tau)(k_0+\tfrac35H+\tfrac25b)\}$;
+since $(b-\tau)\tfrac35<1$ and the second expression is below $G$ at $H=G$, $H\le G$. Therefore every node,
+in either state, has $v\le k_i+P_{i0}G+P_{i1}b<\hat v$. On $[1,\hat v]$ the graph is at least $S$ (the
+vertical segment starts at $g(1+)$, and $g$ is concave on $[1,\hat v]$), and at nodes with $v<1$,
+$y=bv\ge b(k_-+L)>S$.
+So $y\ge S$ everywhere and in state $1$, $v\ge k_1+S>1$. All nodes have $v\in(1,\hat v)$, where the graph is
+the function $g$ with $|g'|\le17/150$. Uniqueness follows as in Theorem~\ref{thm:unique}. For existence, the
+map $\Phi(v)_i=k_i+\sum_jP_{ij}g(v_j)$ sends $[1,\hat v]^2$ into itself, because its values lie in
+$[k_-+S,k_i+G]$, and is a contraction.
+
+(3) The entries of Table~\ref{tab:plans} solve $y=(b-\tau p)v$ with free entry: $v=1$, $q=1$,
+$p=(b-y)/\tau=37/48$; the two roots of $\tfrac{18}{25}v-\tfrac13v^2=\tfrac{387}{1000}$; and
+$v=y/(b-\tau)=43/32\ge\vb$. All four lie in $[k_0+L,k_0+b]=[1,1.346752]$, and
+$\max\{g(1+),L\}=0.38667<0.387<\min\{0.3888,(b-\tau)(k_0+b)\}=0.38786$. Employment is
+$e_1=\tfrac45\cdot\tfrac25+\tfrac35p_0$.
+
+(4) Without the caps, free entry at $v>0$ gives $\theta=(Mv)^{1/\alpha}$ and $y=g(v)=\tfrac{18}{25}v-\tfrac13v^2$
+for all $v>0$, and no posting at $v\le0$ with $y=bv$. Let $k_-\ge\vb-b$ and $k_+\le1-L+1/20$. As before,
+$v\le B=k_+/(1-b)\approx2.417$ at every node. On $(0,B]$, $g\ge\min\{0,g(B)\}$ with $g(B)\approx-0.207$; the
+argument of Theorem~\ref{thm:unique} then gives $v\ge k_-+\min\{0,g(B)\}\approx0.369>0$ at every node. On
+$[0.369,B]$ the slope $g'(v)=b-2\tau v/\vb$ lies in $[-0.892,0.475]$, so $g$ is a contraction there, and two
+bounded solutions coincide as in Theorem~\ref{thm:unique}.
+\end{proof}
+
+Part 2 shows that the boundary of Theorem~\ref{thm:multi} is sharp in this example: as soon as the state
+with the higher expected surplus cannot reach the kink, the continuum collapses to a single equilibrium,
+although the other state could still reach the kink on its own. The program \texttt{kernel\_iteration.py}
+computes the set of values of $y$ that bounded equilibria reach in each state, by iterating the
+interval-valued map $X_i\mapsto\{y\in\Gamma(v):v\in k_i+\sum_jP_{ij}X_j\}$ from a large box. For
+$k_0-(1-L)\in\{-0.05,-0.01,-0.001,0\}$ the computed set is $[L,b]=[0.3732,0.72]$ in both states, and for
+$k_0-(1-L)\in\{0.0001,0.001,0.01,0.05\}$ it is a single point in each state (computed values). Part 4 shows
+that, with the same primitives, the multiplicity disappears when the caps are removed. The uncapped system
+is a formal comparison: for low $k_0$ in the stated range its solution has a vacancy-filling ``probability''
+above one in state $0$ (about $1.04$ at $k_0=0.576$). At $k_0=1-L$ its stationary solution has vacancy-filling
+probabilities of about $0.986$ and $0.988$, just below one, so there it is a genuine equilibrium of the
+uncapped model.
+
+The four equilibria of part 3 occupy a narrow band of job values, $0.38667<y<0.38786$; outside it fewer
+hiring flows share a job value. What is robust in the example is part 1 of Theorem~\ref{thm:multi}: a
+continuum of equilibria with date-0 job-finding probabilities that cover $[0,1]$.
+
+\subsection{Cycles without shocks}\label{sec:cycles}
+
+With one state ($n=1$, so $D=k$ is constant) the economy has no fundamental uncertainty, and the equilibria of
+Theorem~\ref{thm:multi} include deterministic cycles. Two kinds of period-two equilibria are easy to write
+down; in both, every other date is spent on the vertical segment.
+
+\begin{proposition}\label{prop:cycles}
+Take capped Cobb--Douglas matching with $b>\tau$ and one state with surplus $k$.
+\begin{enumerate}
+\item If $\vb\le(1-k)/(b-\tau)$ and $g(1+)\le(1-k)/(b-\tau)-k\le b$, there is an equilibrium of period two in
+ which the job-finding probability alternates between $1$ and $p_a=\bigl(b+k-(1-k)/(b-\tau)\bigr)/\tau$, and
+ the vacancy-filling probability alternates between $(b-\tau)/(1-k)$ and $1$.
+\item If $v_b\in(1,\vb)$ solves $g(v_b)=1-k$ and $g(1+)\le v_b-k\le b$, there is an equilibrium of period two in
+ which the job-finding probability alternates between $(v_b/\vb)^c$ and $(b+k-v_b)/\tau$, and the
+ vacancy-filling probability between $1/v_b$ and $1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In both cases one date has $v=1$ and the other has $v=v_b$, with $v_b=(1-k)/(b-\tau)$ in part 1. At the date
+with $v=v_b$, $y=1-k$ (on the arm with $p=1$ in part 1, on the interior arm in part 2), so the preceding date
+satisfies $v=k+y=1$. At the date with $v=1$, choose $y=v_b-k$, which lies in $\Gamma(1)=[g(1+),b]$ and
+corresponds to $p=(b-y)/\tau$; then the preceding date satisfies $v=k+y=v_b$. Job values are $k+1-k=1$ and
+$k+v_b-k=v_b$, both positive.
+\end{proof}
+
+In the deterministic version of the example, with $k=31/50$, the conditions of Theorem~\ref{thm:multi} hold,
+the slope condition of Theorem~\ref{thm:unique} holds, and there are a stationary equilibrium with
+$v^*=(\sqrt{5091}-21)/50\approx1.0070$ and $p^*\approx0.7770$, a cycle of the first kind with $p$ alternating
+between $1$ and $185/3888\approx0.0476$, and a cycle of the second kind with $p$ alternating between $0.9587$ and
+$0.2257$. Figure~\ref{fig:paths} shows employment along the three equilibria from the same initial employment.
+Unemployment fluctuates without any shock, although the matching function has constant returns, there is no
+externality beyond congestion, and the job-creation graph has slope between $-18/125$ and $18/25$ wherever it is
+a function. In the cycles of Lazaryan and Lubik (2019) the job-creation map itself is steep; here the steep part is the
+vertical segment created by the cap.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.75\textwidth,height=0.38\textwidth,xmin=0,xmax=12,ymin=0.35,ymax=0.95,
+  xlabel={date $t$},ylabel={employment $e_t$},legend pos=south east,legend style={font=\scriptsize},
+  tick label style={font=\scriptsize},label style={font=\small}]
+ \addplot[black,thick,mark=*,mark size=1.2pt] coordinates {(0,0.4000) (1,0.7862) (2,0.7951) (3,0.7953) (4,0.7953)
+   (5,0.7953) (6,0.7953) (7,0.7953) (8,0.7953) (9,0.7953) (10,0.7953) (11,0.7953) (12,0.7953)};
+ \addplot[black,dashed,mark=square*,mark size=1.2pt] coordinates {(0,0.4000) (1,0.9200) (2,0.7398) (3,0.8520)
+   (4,0.6887) (5,0.8623) (6,0.6964) (7,0.8607) (8,0.6952) (9,0.8610) (10,0.6954) (11,0.8609) (12,0.6954)};
+ \addplot[gray,thick,dotted,mark=triangle*,mark size=1.4pt] coordinates {(0,0.4000) (1,0.8952) (2,0.7398)
+   (3,0.8413) (4,0.7089) (5,0.8462) (6,0.7117) (7,0.8458) (8,0.7114) (9,0.8458) (10,0.7114) (11,0.8458)
+   (12,0.7114)};
+ \legend{stationary,cycle of Proposition~\ref{prop:cycles}(1),cycle of Proposition~\ref{prop:cycles}(2)}
+\end{axis}
+\end{tikzpicture}
+\caption{Employment along three equilibria of the deterministic economy ($k=31/50$, other parameters as in
+Section~\ref{sec:example}), all starting from $e_0=2/5$. Model periods; computed values.}\label{fig:paths}
+\end{figure}
+
+\section{How large is the spread, and what identifies hiring}\label{sec:bound}
+
+The spread of $11/80$ in employment in Table~\ref{tab:plans} uses both caps: one equilibrium fills
+vacancies with certainty and another has every searcher find a job. The next result gives an upper bound on
+the spread at a given job value that holds for any matching technology; the bound is attained in the example,
+and it falls linearly when both probabilities are kept away from one.
+
+\begin{proposition}\label{prop:bound}
+Take any technology. Consider a node with state $s$, inherited employment $e$ and two equilibria with
+positive posting at this node and the same value of a filled job there, so the same $y=j-D(s)$, and suppose
+$y\ge0$. If in both equilibria $p\le1-\sigma$ and $q\le1-\sigma$ at this node, with $\sigma\in[0,1)$, then
+\[
+ |p-\tilde p|\le(1-\sigma)-\max\Bigl\{0,\frac{b-y(1-\sigma)}{\tau}\Bigr\},\qquad
+ |e_{+}-\tilde e_{+}|=(1-e)\,|p-\tilde p|,
+\]
+where $e_+$ and $\tilde e_+$ are next-date employment. For capped Cobb--Douglas matching with $\sigma=0$ the
+bound is attained whenever the two equilibria with $q=1$ and with $p=1$ of Theorem~\ref{thm:multi}(3) exist.
+\end{proposition}
+
+\begin{proof}
+With positive posting, $qv=1$, so $y=(b-\tau p)/q$ and $\tau p=b-yq$. Since $y\ge0$ and $q\le1-\sigma$,
+$p\ge(b-y(1-\sigma))/\tau$, and $p\ge0$. Both probabilities lie between this lower bound and $1-\sigma$. With
+$\sigma=0$ the lower bound $(b-y)/\tau$ is the job-finding probability of the equilibrium with $q=1$, and the
+upper bound $1$ is that of the equilibrium with $p=1$.
+\end{proof}
+
+In the example, with $y=387/1000$ and $e=2/5$, the bound is $(11-91\sigma)/80$: $11/80$ at $\sigma=0$,
+$19/800$ at $\sigma=1/10$, and no two such equilibria exist when $\sigma>11/91$. Large differences in hiring
+at a common job value therefore need probabilities close to one.
+
+\begin{proposition}\label{prop:ident}
+Take any technology. At a node with positive posting, the pair $(y,q)$ determines the job-finding probability,
+$p=(b-yq)/\tau$, and the pair $(y,v)$ determines the job-finding probability at every node with $v\ge1$,
+$p=(b-y/v)/\tau$ (at $v=1$ this includes the case $p=0$, $y=b$, of no posting), while $v<1$ means no posting. The value $y$ alone does not determine $p$: under the conditions of
+Theorem~\ref{thm:multi}(3), four equilibria share $y$ and have different $p$.
+\end{proposition}
+
+The proof is the bargaining equation $y=(b-\tau p)v$ and free entry $qv=1$. For capped Cobb--Douglas
+matching the vacancy-filling probability alone also fails at the kink: all equilibria at $v=1$ have $q=1$,
+whatever their hiring. The value of a filled job, which could be measured from firm values or profits, thus
+says nothing by itself about which of the equilibria the economy is in; together with the vacancy-filling
+rate it does. Observed hires and vacancies distinguish the equilibria after the fact, but nothing in the
+primitives selects one of them in advance.
+
+\section{Interior matching technologies}\label{sec:interior}
+
+We now consider technologies whose probabilities stay strictly inside $(0,1)$ along the paths of interest,
+so that free entry holds with $q<1$ and $v=h(\theta)$, where $h=1/q$ is the expected cost of a hire in units
+of the vacancy cost. With positive posting $p=\theta/h(\theta)$, and the job value carried forward is
+\begin{equation}\label{eq:interior}
+ y=(b-\tau p)v=b\,h(\theta)-\tau\theta .
+\end{equation}
+If $h$ is differentiable and increasing, $v=h(\theta)$ is invertible and, as a function of $v$,
+\begin{equation}\label{eq:slope}
+ \frac{dy}{dv}=b-\frac{\tau}{h'(\theta)}=b-\frac{\tau p}{\varepsilon},\qquad
+ \varepsilon=\frac{\theta h'(\theta)}{h(\theta)},
+\end{equation}
+where $\varepsilon$ is the elasticity of matches with respect to searchers. For Cobb--Douglas matching
+$\varepsilon=\alpha$, and \eqref{eq:slope} is the slope used in Theorem~\ref{thm:unique}.
+
+\begin{proposition}\label{prop:ces}
+Let $p(\theta)=\bigl((1-\omega)+\omega\theta^{\rho}\bigr)^{1/\rho}\mu$ with $\mu>0$, $0<\omega<1$ and $\rho<1$,
+$\rho\neq0$ (CES matching; Cobb--Douglas is the limit $\rho\to0$). On any interval of tightness on which both
+probabilities are in $(0,1)$,
+\[
+ \frac{\theta h''(\theta)}{h'(\theta)}=-(1-\varepsilon)(1+\rho).
+\]
+Hence $h$ is strictly concave if $\rho>-1$ and strictly convex if $\rho<-1$, and at most two values of $\theta$
+(equivalently, of $v$ or of $p$) give the same $y$. If $\rho=-1$, $h$ is affine, $h=c_0+c_1\theta$, and $y$ is
+affine in $v$ with slope $b-\tau/c_1$: if $bc_1\neq\tau$ one $v$ gives each $y$; if $bc_1=\tau$, every
+interior $v$ gives the same $y=\tau c_0/c_1$.
+\end{proposition}
+
+\begin{proof}
+Here $h=\mu^{-1}\bigl((1-\omega)\theta^{-\rho}+\omega\bigr)^{-1/\rho}$, so
+$\varepsilon=d\log h/d\log\theta=(1-\omega)\theta^{-\rho}/((1-\omega)\theta^{-\rho}+\omega)\in(0,1)$ and
+$h'=\varepsilon h/\theta$. Differentiating, $d\varepsilon/d\log\theta=-\rho\varepsilon(1-\varepsilon)$, and
+$h''=(h/\theta^2)\bigl(\varepsilon^2-\varepsilon-\rho\varepsilon(1-\varepsilon)\bigr)
+=-(h/\theta^2)\varepsilon(1-\varepsilon)(1+\rho)$. By \eqref{eq:interior}, $y$ is $bh(\theta)-\tau\theta$, which
+is strictly concave or strictly convex in $\theta$ when $h$ is, and such a function takes each value at most
+twice. The case $\rho=-1$ is direct.
+\end{proof}
+
+The function of den Haan, Ramey and Watson (2000), $q(\theta)=(1+\theta^{\iota})^{-1/\iota}$, is the CES case $\rho=-\iota$; with
+$\iota=1.25$, as in Petrosky-Nadeau and Zhang (2017), $h$ is strictly convex. The bound of two roots is a property of the CES
+family, not of concavity of the matching function: the harmonic function with $bc_1=\tau$ has constant returns
+and is jointly concave in searchers and vacancies, yet every interior tightness gives the same $y$. In that
+degenerate case the equilibrium is nonetheless unique, because $y_t$ is the same constant at every node and
+$v_t=k_{s_t}+\tau c_0/c_1$ is determined. Static counts of roots and the dynamic question of uniqueness are
+different questions; the next result addresses the second.
+
+\begin{proposition}\label{prop:interior}
+Take a technology with $h$ continuously differentiable and increasing on an interval $\Theta$ of tightness on
+which both probabilities are in $(0,1)$, and let $\mathcal V=h(\Theta)$.
+\begin{enumerate}
+\item If $h'(\theta)\ge\eta>\tau/(1+b)$ on $\Theta$ (equivalently, $\tau p/\varepsilon\le\tau/\eta<1+b$),
+ there is at most one equilibrium with $\theta_t\in\Theta$ at every node.
+ For Cobb--Douglas matching ($h'=\alpha/p$) the condition holds on the whole interior when
+ $\beta\phi<\alpha(1+\beta a)$, in particular when $\phi\le\alpha$.
+\item Let $n=1$, so $D$ and $k$ are constants, and let $v^*\in\operatorname{int}\mathcal V$ be a stationary
+ value, $v^*=k+y(v^*)$. If $\tau p^*>(1+b)\varepsilon^*$ at $v^*$, then for every $v_0$ close to $v^*$ there is
+ an equilibrium starting from $v_0$, and these equilibria converge to $v^*$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) On $\Theta$, $h$ is strictly increasing, so $v=h(\theta)$ determines $\theta$ and $y$ is a function of
+$v\in\mathcal V$. By \eqref{eq:slope}, $dy/dv\in[b-\tau/\eta,\,b]\subset(-1,1)$, so this function is a
+contraction, and the argument of Theorem~\ref{thm:unique} applies to two equilibria with tightness in
+$\Theta$. For
+Cobb--Douglas matching, $\tau p/\alpha\le\tau/\alpha<1+b$ for all $p\le1$.
+(2) At $v^*$ the slope $y'(v^*)=b-\tau p^*/\varepsilon^*$ is below $-1$, and by continuity $y$ is strictly
+decreasing near $v^*$ with slope below $-1$. Its inverse is therefore defined near $y(v^*)$ and has slope of
+absolute value below one. The forward recursion $v_{t+1}=y^{-1}(v_t-k)$ maps a neighborhood of $v^*$ into
+itself and converges to $v^*$; each such sequence satisfies $v_t=k+y(v_{t+1})$ and is bounded.
+\end{proof}
+
+Proposition~\ref{prop:interior}(2) is the familiar local indeterminacy of the job-creation equation:
+Krause and Lubik (2010) obtain, for the risk-neutral model linearized at the steady state, an indeterminacy condition of
+the same form, in which the match elasticity is small relative to the bargaining weight times the
+job-finding rate. Part 1 gives a global version: under the slope condition there is at most one
+equilibrium whose tightness stays in the region, over all histories of the Markov chain. Part 1 does not
+assert existence, and it says nothing about equilibria that leave the region. For the function of den Haan, Ramey and Watson (2000),
+$h'(\theta)=p^{\iota-1}$, which tends to zero with $p$; the slope condition holds wherever
+$p>(\tau/(1+b))^{1/(\iota-1)}$, and fails at lower job-finding probabilities. With $\tau/(1+b)$ around $1/4$
+and $\iota=1.25$ this threshold is about $0.004$. Near zero tightness that function approaches the vacancy
+filling cap, and its job-creation graph becomes steep in the same way as the capped graph near $v=1$.
+
+\begin{remark}\label{rem:harmonic}
+The equality case $h'=\tau/(1+b)$ is not covered by part 1, and multiplicity can occur there with both
+probabilities inside $(0,1)$. Take $b=18/25$, $\tau=54/125$, the harmonic technology $h=1+c_1\theta$
+with $c_1=54/215=\tau/(1+b)$, and one state with $k=19/25$. Then $y=-v+43/25$, and $v_t=k+y_{t+1}$ becomes
+$v_t+v_{t+1}=62/25$. Every alternation between $v$ and $62/25-v$ with $v\in[49/40,251/200]$ is an
+equilibrium; along all of them both probabilities lie in $(0.18,0.82)$ and jobs have positive value. These
+equilibria have different job values at a given date, unlike those of Theorem~\ref{thm:multi}(3).
+\end{remark}
+
+\section{Limits}\label{sec:limits}
+
+The results are stated for a model in which hiring decisions can be solved separately from employment: risk
+neutrality, a constant survival rate, period-by-period Nash bargaining with the outside option fixed by the
+unemployment value, and timing in which new hires are not separated before they produce. With employment-%
+dependent surplus, endogenous separations, wage rigidity or risk aversion the reduction to a scalar equation
+for the job value fails, and we do not know how the vertical segment interacts with these features. The
+equilibria are bounded solutions of the equilibrium conditions; we do not study which of them, if any, an
+economy would select, their stability under learning, or their welfare ranking.
+
+Theorem~\ref{thm:multi} gives sufficient conditions and Theorem~\ref{thm:unique} gives sufficient conditions
+of a different kind; between them, when some states can reach the kink and others cannot, the equilibrium
+set is characterized only in the example of Proposition~\ref{prop:example}. The example is an example: its
+parameters were chosen to make the arithmetic exact, a period of the model is not mapped to a month or a
+quarter, and we make no claim that an actual labor market is in the region of multiplicity. The four
+equilibria with one job value occur only in a narrow band of job values in the example. The interval
+iteration of Section~\ref{sec:example} gives computed values, not proofs; the proofs are in the text.
+The comparison with the uncapped model in Proposition~\ref{prop:example}(4) is with a formal system whose
+``probabilities'' can exceed one for part of the range of $k_0$.
+Proposition~\ref{prop:ident} is a statement about the model; we do not construct measures of the value of a
+filled job or of the vacancy-filling probability from data.
+
+\section{Programs}\label{sec:programs}
+
+Three programs in Python accompany the paper. \texttt{exact\_checks.py} checks, in rational arithmetic and with
+sympy for the square roots and the CES derivatives, every number and inequality of
+Proposition~\ref{prop:example}, Table~\ref{tab:plans}, the bound $(11-91\sigma)/80$ of
+Section~\ref{sec:bound}, the derivative identities of Section~\ref{sec:interior} (CES, Cobb--Douglas and the
+den Haan--Ramey--Watson function) and the numbers of Remark~\ref{rem:harmonic}; it also counts, on a grid,
+the solutions of $bh(\theta)-\tau\theta=y$ for 400 random CES technologies (never more than two), and follows
+200 random histories built as in the proof of Theorem~\ref{thm:multi}. \texttt{cycles.py} checks the
+deterministic example of Section~\ref{sec:cycles} in exact arithmetic and computes the paths of
+Figure~\ref{fig:paths}. \texttt{kernel\_iteration.py}
+computes, in 40-digit arithmetic, the set of job values reached by bounded equilibria in the example for
+eight values of $k_0$, and for 60 random economies with one to three states that meet the conditions of
+Theorem~\ref{thm:multi} (the computed set contains $[\ell,b]$ in every state) and 60 that meet those of
+Theorem~\ref{thm:unique} (the computed set is a point). The file \texttt{code/README.md} gives the commands
+and run times.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems,
+Astra~6.3 (OpenAI) and Claude Fable~5.2 (Anthropic), under the author's direction and step-by-step guidance.
+The author chose the problem, directed the work at each stage, decided which results to pursue and set the
+standards of verification. Under that direction the AI systems were used to derive and check the proofs, to
+write the programs, to run the computations and to draft the text. The author has read the statements of the
+results and followed the overall structure of the proofs, but has not checked every argument line by line. The
+line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments
+separately and corrected them where needed. The author is responsible for the content and for any errors. The
+results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} \emph{Proved in the text:} Lemma~\ref{lem:graph}, Theorems~\ref{thm:multi}
+and~\ref{thm:unique}, Propositions~\ref{prop:example}--\ref{prop:interior} and the reduction of
+Appendix~\ref{app:bargain}. \emph{Checked by exact computation:} the inequalities and numbers used in
+Proposition~\ref{prop:example}, Table~\ref{tab:plans}, the bound $(11-91\sigma)/80$, the derivative identities of
+Proposition~\ref{prop:ces} and Section~\ref{sec:interior}, the cycles of the deterministic example of
+Section~\ref{sec:cycles}, and Remark~\ref{rem:harmonic}. \emph{Computed:} the
+sets of attainable job values reported after Proposition~\ref{prop:example} and for the random economies of
+Section~\ref{sec:programs}, the stationary solutions of the uncapped example, the employment paths of
+Figure~\ref{fig:paths}, and
+the threshold $0.004$ for the den Haan--Ramey--Watson function. \emph{Taken from the literature:} the local
+indeterminacy condition of Krause and Lubik (2010), the matching function of den Haan, Ramey and Watson
+(2000) and its use by Petrosky-Nadeau and Zhang (2017).
+
+\textbf{Limits:} They are listed in Section~\ref{sec:limits}. In short: the model is risk neutral with a
+constant survival rate and Nash bargaining; the conditions of the two theorems leave a gap that is closed only
+in the example; nothing is said about selection among equilibria; the example is not a calibration.
+
+\textbf{Programs and saved outputs:} The programs and their saved outputs are in the folders \texttt{code}
+and \texttt{results} of the package that accompanies this paper. Section~\ref{sec:programs} describes them,
+and the file \texttt{code/README.md} gives the command and the run time of each.
+
+\appendix
+\section{The bargaining equation}\label{app:bargain}
+
+Let $S_t=W_t-U_t$. Subtracting the equation for $U_t$ from that for $W_t$ gives
+$S_t=w_t-z_t+\beta(a-p_t)\E_tS_{t+1}$. Adding the equation for $J_t$,
+$J_t+S_t=x_t-z_t+\beta a\E_tJ_{t+1}+\beta(a-p_t)\E_tS_{t+1}$. Nash bargaining gives
+$S_t=\phi J_t/(1-\phi)$ at every date, and substitution yields
+$J_t/(1-\phi)=x_t-z_t+\beta\bigl(a+(a-p_t)\phi/(1-\phi)\bigr)\E_tJ_{t+1}$, which is \eqref{eq:J} after
+multiplication by $1-\phi$. The wage is $w_t=x_t+\beta a\E_tJ_{t+1}-J_t$.
+
+Conversely, let $(p_t,J_t)$ be bounded, adapted and satisfy \eqref{eq:J} with $J_t>0$. Define the wage by the
+last formula, so the equation for $J_t$ holds; let $S_t=\phi J_t/(1-\phi)>0$; let $U_t$ be the bounded solution
+of $U_t=z_t+\beta\E_t[U_{t+1}+p_tS_{t+1}]$, which exists and is unique because $\beta<1$ and the right-hand
+side is a contraction in $U$; and let $W_t=U_t+S_t$. The equation for $W_t$ is equivalent to
+$S_t=w_t-z_t+\beta(a-p_t)\E_tS_{t+1}$, and substituting the wage and $S=\phi J/(1-\phi)$ turns this into
+\eqref{eq:J} divided by $1-\phi$. So all value equations and the bargaining rule hold, and both parties gain
+from the match. The free-entry condition is $\kappa\ge q_t\beta\E_tJ_{t+1}$ with equality when vacancies are
+posted, because a vacancy posted at $t$ is filled with probability $q_t$ and the new match produces from $t+1$;
+in the normalized variables it reads $q_tv_t\le1$.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{dhrw} den Haan, W. J., Ramey, G., and Watson, J. (2000).
+Job destruction and propagation of shocks.
+\emph{American Economic Review}, 90(3), 482--498.
+\href{https://doi.org/10.1257/aer.90.3.482}{doi:10.1257/aer.90.3.482}.
+
+\bibitem{diamond82} Diamond, P. A. (1982).
+Aggregate demand management in search equilibrium.
+\emph{Journal of Political Economy}, 90(5), 881--894.
+\href{https://doi.org/10.1086/261099}{doi:10.1086/261099}.
+
+\bibitem{gm20} Golosov, M., and Menzio, G. (2020).
+Agency business cycles.
+\emph{Theoretical Economics}, 15(1), 123--158.
+\href{https://doi.org/10.3982/TE3379}{doi:10.3982/TE3379}.
+
+\bibitem{hosios} Hosios, A. J. (1990).
+On the efficiency of matching and related models of search and unemployment.
+\emph{Review of Economic Studies}, 57(2), 279--298.
+\href{https://doi.org/10.2307/2297382}{doi:10.2307/2297382}.
+
+\bibitem{km16} Kaplan, G., and Menzio, G. (2016).
+Shopping externalities and self-fulfilling unemployment fluctuations.
+\emph{Journal of Political Economy}, 124(3), 771--825.
+\href{https://doi.org/10.1086/685909}{doi:10.1086/685909}.
+
+\bibitem{kl10} Krause, M. U., and Lubik, T. A. (2010).
+Instability and indeterminacy in a simple search and matching model.
+\emph{Federal Reserve Bank of Richmond Economic Quarterly}, 96(3), 259--272.
+
+\bibitem{ll19} Lazaryan, N., and Lubik, T. A. (2019).
+Global dynamics in a search and matching model of the labor market.
+\emph{Economic Theory}, 68(2), 461--497.
+\href{https://doi.org/10.1007/s00199-018-1131-y}{doi:10.1007/s00199-018-1131-y}.
+
+\bibitem{mortensen99} Mortensen, D. T. (1999).
+Equilibrium unemployment dynamics.
+\emph{International Economic Review}, 40(4), 889--914.
+\href{https://doi.org/10.1111/1468-2354.00046}{doi:10.1111/1468-2354.00046}.
+
+\bibitem{pp01} Petrongolo, B., and Pissarides, C. A. (2001).
+Looking into the black box: a survey of the matching function.
+\emph{Journal of Economic Literature}, 39(2), 390--431.
+\href{https://doi.org/10.1257/jel.39.2.390}{doi:10.1257/jel.39.2.390}.
+
+\bibitem{pnz17} Petrosky-Nadeau, N., and Zhang, L. (2017).
+Solving the Diamond--Mortensen--Pissarides model accurately.
+\emph{Quantitative Economics}, 8(2), 611--650.
+\href{https://doi.org/10.3982/QE452}{doi:10.3982/QE452}.
+
+\bibitem{pnzk18} Petrosky-Nadeau, N., Zhang, L., and Kuehn, L.-A. (2018).
+Endogenous disasters.
+\emph{American Economic Review}, 108(8), 2212--2245.
+\href{https://doi.org/10.1257/aer.20130025}{doi:10.1257/aer.20130025}.
+
+\bibitem{shimer05} Shimer, R. (2005).
+The cyclical behavior of equilibrium unemployment and vacancies.
+\emph{American Economic Review}, 95(1), 25--49.
+\href{https://doi.org/10.1257/0002828053828572}{doi:10.1257/0002828053828572}.
+
+\bibitem{sniekers18} Sniekers, F. (2018).
+Persistence and volatility of Beveridge cycles.
+\emph{International Economic Review}, 59(2), 665--698.
+\href{https://doi.org/10.1111/iere.12284}{doi:10.1111/iere.12284}.
+
+\end{thebibliography}
+\end{document}
